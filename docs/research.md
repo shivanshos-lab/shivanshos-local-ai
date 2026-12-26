@@ -12,7 +12,7 @@ Run comparisons on the same model digest, runtime version, context setting, prom
 | Track | Research artifact | Acceptance |
 |---|---|---|
 | Inference | Latency, tokens/sec, error rates | Repeated local runs with model digest |
-| Retrieval (planned) | Synthetic retrieval corpus, relevance scores | Ground truth and no private data |
+| Retrieval (baseline available) | [Synthetic retrieval corpus, recall@k and MRR@k](retrieval.md) | Ground truth and no private data |
 | Local agents (planned) | Task success, tool authorization cases | Explicit approval and sandbox boundaries |
 | Energy (planned) | Idle/load Wh and task duration | Meter observations and method |
 | Multi-node (planned) | Job placement and failure recovery | Verified authenticated access and rollback |

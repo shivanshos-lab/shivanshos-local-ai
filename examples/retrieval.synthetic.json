@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "documents": [
+    {"id": "cooling", "text": "Inspect cooling fans and vents before sustained compute workloads."},
+    {"id": "storage", "text": "Check free disk space before downloading model files; keep an independent backup."},
+    {"id": "network", "text": "Keep the inference API on loopback; use authenticated remote access for administration."},
+    {"id": "identity", "text": "Record named service accounts and grant only the permissions required for a task."},
+    {"id": "measurement", "text": "Exclude an inference warmup and record generation throughput for repeated measurements."}
+  ],
+  "queries": [
+    {"id": "q1", "text": "How to inspect cooling fans?", "relevant": ["cooling"]},
+    {"id": "q2", "text": "Where to check free disk space and backup?", "relevant": ["storage"]},
+    {"id": "q3", "text": "Inference API loopback and permissions for service accounts", "relevant": ["network", "identity"]},
+    {"id": "q4", "text": "Measure throughput after warmup", "relevant": ["measurement"]}
+  ]
+}

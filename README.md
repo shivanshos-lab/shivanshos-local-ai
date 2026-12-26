@@ -12,7 +12,7 @@ This is an independent community-oriented edition, not a copy of a private deplo
 - Run local language model inference using CPU or an optional supported NVIDIA GPU.
 - Compare latency and generation throughput under consistent experimental settings.
 - Separate research artifacts, model licenses, and private data from shareable tooling.
-- Extend the lab into retrieval, agents, secure gateways and multi-node workflows through gated experiments.
+- Evaluate an offline lexical retrieval baseline using synthetic data; extend into agents, secure gateways and multi-node workflows through gated experiments.
 - Add an optional Open WebUI front end and evaluate Kubernetes for heterogeneous hardware.
 
 ## Architecture
@@ -70,7 +70,7 @@ Prerequisites: Python 3.10+, Docker Engine with Compose v2 for the container rou
 
 ## Project status
 
-Early MVP (v0.3). The hardware probe and benchmark client have automated tests. Compose UI, Gitea and Kubernetes resources are reviewable configuration examples, not verified deployments. Actual inference, GPU performance, cluster, Gitea, identity, networking, access and gateway integrations require host testing. Retrieval, local agents, monitoring and edge inference remain roadmap items.
+Early MVP (v0.3). The hardware probe and benchmark client have automated tests. Compose UI, Gitea and Kubernetes resources are reviewable configuration examples, not verified deployments. Actual inference, GPU performance, cluster, Gitea, identity, networking, access and gateway integrations require host testing. A synthetic offline retrieval baseline is available; model-based retrieval, local agents, monitoring and edge inference remain roadmap items.
 
 ## Documentation
 
@@ -84,6 +84,7 @@ Early MVP (v0.3). The hardware probe and benchmark client have automated tests. 
 - [Hardware reuse and safety](docs/hardware.md)
 - [Deployment and recovery](docs/deployment.md)
 - [Research protocol](docs/research.md)
+- [Offline retrieval baseline](docs/retrieval.md)
 - [Roadmap](docs/roadmap.md)
 - [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
