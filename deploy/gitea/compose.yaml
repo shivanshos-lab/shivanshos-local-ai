@@ -1,0 +1,17 @@
+# Standalone test forge, run separately from the inference project.
+# Review before use. Choose a supported image, storage and recovery plan.
+services:
+  gitea:
+    image: ${GITEA_IMAGE:?Set GITEA_IMAGE to a verified tag or digest}
+    ports:
+      - "127.0.0.1:3001:3000"
+    environment:
+      GITEA__database__DB_TYPE: sqlite3
+      GITEA__server__ROOT_URL: http://127.0.0.1:3001/
+      GITEA__server__DISABLE_SSH: "true"
+      GITEA__service__DISABLE_REGISTRATION: "true"
+    volumes:
+      - forge-data:/data
+    restart: "no"
+volumes:
+  forge-data:

@@ -1,0 +1,12 @@
+services:
+  ollama:
+    image: ${OLLAMA_IMAGE:?Set OLLAMA_IMAGE to a verified tag or digest}
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - model-data:/root/.ollama
+    environment:
+      OLLAMA_NO_CLOUD: "1"
+    restart: "no"
+volumes:
+  model-data:

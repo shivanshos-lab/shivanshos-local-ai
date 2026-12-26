@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "experiment_id": "example-only",
+  "hardware_class": "reused-desktop",
+  "execution_mode": "unverified",
+  "model_digest": null,
+  "runtime_version": null,
+  "image_digest": null,
+  "prompt_id": "reuse-lab-v1",
+  "context_tokens": null,
+  "energy_wh": null,
+  "result": null,
+  "evidence_status": "not-run"
+}

@@ -1,0 +1,92 @@
+# REVIEW TEMPLATE: replace image and verify storage class, capacity, cluster context.
+# Do not apply unchanged. A single research replica, not production HA.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: local-ai
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ollama
+  namespace: local-ai
+spec:
+  type: ClusterIP
+  selector:
+    app: ollama
+  ports:
+    - port: 11434
+      targetPort: 11434
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: ollama
+  namespace: local-ai
+spec:
+  serviceName: ollama
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ollama
+  template:
+    metadata:
+      labels:
+        app: ollama
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: ollama
+          image: ollama/ollama:REPLACE_WITH_VERIFIED_TAG
+          env:
+            - name: OLLAMA_NO_CLOUD
+              value: "1"
+          ports:
+            - containerPort: 11434
+          readinessProbe:
+            httpGet:
+              path: /api/version
+              port: 11434
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: "1"
+              memory: 2Gi
+            limits:
+              memory: 8Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: model-data
+              mountPath: /root/.ollama
+  volumeClaimTemplates:
+    - metadata:
+        name: model-data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 30Gi
+---
+# Only explicitly labeled pods in this namespace may call Ollama.
+# Requires a CNI that actually enforces NetworkPolicy.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: ollama-ingress
+  namespace: local-ai
+spec:
+  podSelector:
+    matchLabels:
+      app: ollama
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              ai-client: approved
+      ports:
+        - protocol: TCP
+          port: 11434

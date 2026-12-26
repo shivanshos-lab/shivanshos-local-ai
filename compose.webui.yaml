@@ -1,0 +1,18 @@
+services:
+  webui:
+    image: ${WEBUI_IMAGE:?Set WEBUI_IMAGE to a verified tag or digest}
+    depends_on:
+      - ollama
+    ports:
+      - "127.0.0.1:3000:8080"
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+      WEBUI_AUTH: "true"
+      WEBUI_SECRET_KEY: ${WEBUI_SECRET_KEY:?Set privately to a strong random secret}
+      ENABLE_OPENAI_API: "false"
+      OFFLINE_MODE: "true"
+    volumes:
+      - webui-data:/app/backend/data
+    restart: "no"
+volumes:
+  webui-data:

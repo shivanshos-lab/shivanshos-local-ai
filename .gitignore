@@ -1,0 +1,13 @@
+.env
+.env.*
+!*.example
+results/
+private/
+data/
+models/
+*.pem
+*.key
+*.log
+__pycache__/
+*.pyc
+.venv/
